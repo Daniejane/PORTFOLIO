@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Danica | Personal Portfolio</title>
+
+<style>
+
+/* GENERAL DESIGN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090914;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+section {
+    padding: 100px 8%;
+    min-height: 80vh;
+}
+
+.heading {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 55px;
+}
+
+.heading span,
+.logo span {
+    color: #ff4fa3;
+}
+
+/* NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #11111f;
+    border-bottom: 1px solid #332344;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff4fa3;
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HOME */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background:
+        radial-gradient(circle at 80% 50%, #48205d88, transparent 40%);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.intro {
+    color: #ff4fa3;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ff4fa3;
+}
+
+.hero h2 {
+    color: #b99bff;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: linear-gradient(45deg, #ff4fa3, #8855ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px #ff4fa366;
+}
+
+/* 3D CUBE */
+
+.hero-3d {
+    width: 250px;
+    height: 250px;
+    perspective: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.cube {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotate 10s infinite linear;
+}
+
+.face {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    background: #ff4fa344;
+    border: 2px solid #d99aff;
+    box-shadow: inset 0 0 25px #a855f755;
+}
+
+.front { transform: translateZ(60px); }
+.back { transform: rotateY(180deg) translateZ(60px); }
+.right { transform: rotateY(90deg) translateZ(60px); }
+.left { transform: rotateY(-90deg) translateZ(60px); }
+.top { transform: rotateX(90deg) translateZ(60px); }
+.bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+@keyframes rotate {
+    from {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    to {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+
+/* ABOUT ME */
+
+.about-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-card {
+    text-align: center;
+    background: #171727;
+    padding: 30px;
+    border-radius: 25px;
+    border: 1px solid #70478d;
+    box-shadow: 0 15px 40px #0008;
+    transition: .4s;
+}
+
+.about-card:hover {
+    transform: translateY(-10px) rotateY(5deg);
+}
+
+.profile-picture {
+    width: 240px;
+    height: 290px;
+    margin: auto auto 20px;
+    padding: 6px;
+    border-radius: 25px;
+    background: linear-gradient(
+        135deg,
+        #ff4fa3,
+        #8855ff,
+        #00d9ff
+    );
+    box-shadow: 0 0 30px #ff4fa355;
+    overflow: hidden;
+}
+
+.profile-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+    display: block;
+}
+
+.about-card h2 {
+    margin-bottom: 10px;
+}
+
+.about-card p {
+    color: #aaa;
+}
+
+.about-text {
+    max-width: 500px;
+}
+
+.about-text h2 {
+    color: #ff4fa3;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #bbb;
+    line-height: 2;
+}
+
+/* PROJECTS */
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: #171727;
+    padding: 30px;
+    border: 1px solid #49335f;
+    border-radius: 20px;
+    transition: .3s;
+    transform-style: preserve-3d;
+}
+
+.project-card:hover {
+    box-shadow: 0 15px 35px #a855f755;
+}
+
+.project-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.project-card h2 {
+    color: #ff73b7;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+/* SKILLS */
+
+.skills-container {
+    max-width: 700px;
+    margin: auto;
+}
+
+.skill {
+    margin-bottom: 30px;
+}
+
+.skill h3 {
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 10px;
+    background: #29293b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #ff4fa3, #8855ff);
+    border-radius: 20px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px solid #70478d;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #251831, #151525);
+    box-shadow: 0 15px 45px #0008;
+}
+
+.contact-box h2 {
+    color: #ff73b7;
+    margin-bottom: 20px;
+}
+
+.contact-box p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #11111f;
+    color: #aaa;
+}
+
+/* JAVASCRIPT ANIMATIONS */
+
+#role-text {
+    color: #ff4fa3;
+    border-right: 3px solid #ff4fa3;
+    padding-right: 5px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 6%;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #11111f;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        margin: 12px 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-3d {
+        margin-top: 30px;
+    }
+
+    .about-container {
+        flex-direction: column;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .heading {
+        font-size: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cube {
+        animation: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <h2 class="logo">DANICA<span>.</span></h2>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu" id="menu">☰</button>
+
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <p class="intro">WELCOME TO MY PORTFOLIO</p>
+
+        <h1>
+            Hi, I'm <span>Danica Jane Manalo</span>
+        </h1>
+
+        <h2>
+            I am a <span id="role-text">Student</span>
+        </h2>
+
+        <p>
+            Welcome to my personal portfolio!
+            This is where I share my interests,
+            projects, skills, and experiences.
+            Explore and get to know more about me.
+        </p>
+
+        <a href="#about" class="btn">Explore More ↗</a>
+
+    </div>
+
+    <div class="hero-3d">
+
+        <div class="cube">
+            <div class="face front">D</div>
+            <div class="face back">J</div>
+            <div class="face right">✦</div>
+            <div class="face left">✧</div>
+            <div class="face top">T</div>
+            <div class="face bottom">M</div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT ME -->
+
+<section id="about">
+
+    <h1 class="heading">
+        About <span>Me</span>
+    </h1>
+
+    <div class="about-container">
+
+        <div class="about-card">
+
+            <div class="profile-picture">
+                <img src="Image.jpg" alt="Danica's Profile Picture">
+            </div>
+
+            <h2>Danica Jane T. Manalo</h2>
+
+            <p>Student Portfolio</p>
+
+        </div>
+
+        <div class="about-text">
+
+            <h2>Who Am I?</h2>
+
+            <p>
+                Hi! I'm Danica Jane T. Manalo.
+                Honestly, I'm still discovering
+                who I am and what I want to become.
+
+                I enjoy playing badminton, singing,
+                listening to music, eating, and traveling.
+
+                I love learning new things and
+                experiencing new adventures.
+
+                I believe that every experience
+                helps me grow into a better person.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+
+    <h1 class="heading">
+        My <span>Projects</span>
+    </h1>
+
+    <div class="project-container">
+
+        <button class="project-card"
+            onclick="showProject(0)">
+
+            <div class="project-icon">💻</div>
+            <h2>Personal Portfolio</h2>
+            <p>
+                A personal website created using HTML, CSS,
+                and JavaScript.
+            </p>
+            <span class="click-text">Click to explore ↗</span>
+
+        </button>
+
+        <button class="project-card"
+            onclick="showProject(1)">
+
+            <div class="project-icon">🔐</div>
+            <h2>Smart Pass Log Sheet</h2>
+            <p>
+                A school research project about a biometric-enabled
+                digital facility pass monitoring system.
+            </p>
+            <span class="click-text">Click to explore ↗</span>
+
+        </button>
+
+        <button class="project-card"
+            onclick="showProject(2)">
+
+            <div class="project-icon">✦</div>
+            <h2>Patterns and Geometry</h2>
+            <p>
+                A creative learning activity about spirals,
+                fractals, symmetry, and tessellations.
+            </p>
+            <span class="click-text">Click to explore ↗</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT POPUP -->
+
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h1 class="heading">
+        My <span>Skills</span>
+    </h1>
+
+    <div class="skills-container">
+
+        <div class="skill">
+            <h3>HTML</h3>
+            <div class="progress">
+                <span style="width:70%"></span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>CSS</h3>
+            <div class="progress">
+                <span style="width:65%"></span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript</h3>
+            <div class="progress">
+                <span style="width:40%"></span>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>Java Programming</h3>
+            <div class="progress">
+                <span style="width:50%"></span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h1 class="heading">
+        Contact <span>Me</span>
+    </h1>
+
+    <div class="contact-box">
+
+        <h2>Let's Connect!</h2>
+
+        <p>
+            Thank you for visiting my portfolio.
+            Feel free to contact me!
+        </p>
+
+        <a href="mailto:your-email@example.com" class="btn">
+            Send Email ↗
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © <span id="year"></span>
+        Danica Jane T. Manalo | My Portfolio
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menu = document.getElementById("menu");
+const navbar = document.getElementById("navbar");
+
+menu.addEventListener("click", () => {
+
+    navbar.classList.toggle("open");
+
+    menu.textContent = navbar.classList.contains("open")
+        ? "✕"
+        : "☰";
+
+});
+
+document.querySelectorAll("#navbar a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navbar.classList.remove("open");
+        menu.textContent = "☰";
+
+    });
+
+});
+
+
+// TYPING ANIMATION
+
+const roles = [
+    "Student",
+    "Dreamer",
+    "Creative Learner",
+    "Future Developer"
+];
+
+let roleIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+const roleText = document.getElementById("role-text");
+
+function typeEffect() {
+
+    const currentRole = roles[roleIndex];
+
+    if (deleting) {
+        characterIndex--;
+    } else {
+        characterIndex++;
+    }
+
+    roleText.textContent =
+        currentRole.substring(0, characterIndex);
+
+    let speed = deleting ? 60 : 120;
+
+    if (!deleting && characterIndex === currentRole.length) {
+
+        deleting = true;
+        speed = 1200;
+
+    } else if (deleting && characterIndex === 0) {
+
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 400;
+
+    }
+
+    setTimeout(typeEffect, speed);
+
+}
+
+typeEffect();
+
+
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(
+    ".about-card, .about-text, .project-card, .skill, .contact-box"
+);
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+
+    element.classList.add("reveal");
+    observer.observe(element);
+
+});
+
+
+// 3D PROJECT CARD EFFECT
+
+document.querySelectorAll(".project-card").forEach(card => {
+
+    card.addEventListener("mousemove", event => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (centerY - y) / 15;
+        const rotateY = (x - centerX) / 15;
+
+        card.style.transform =
+            `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "";
+
+    });
+
+});
+
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+// CONSOLE MESSAGE
+
+console.log("Welcome to Danica's Portfolio!");
+
+</script>
+
+</body>
+</html>
